@@ -1,6 +1,6 @@
 #!/bin/python3
-#import board
-#import neopixel
+import board
+import neopixel
 import random
 import math
 from pprint import pprint
@@ -9,27 +9,9 @@ import sys
 import importlib
 import xlights_common_vars as com_var
 import xlights_common_functions as com_func
-import pygame
 
 # Instantiate pixel library and set the bulb variables to off initially
-#pixels = neopixel.NeoPixel(board.D18, com_var.no_of_lights, auto_write=False)
-
-# Testing with simulator
-x=900
-y=600
-centre_x=math.floor(x/2)
-centre_y=math.floor(y/2)
-
-screen = pygame.display.set_mode((x, y))
-pygame.display.set_caption('Tutorial 1')
-background_colour = (0,0,0)
-screen.fill(background_colour)
-
-no_of_lights = 200
-position_inc = math.pi*2/200
-pseudo_pixels = {}
-distance_between_points = math.sqrt(math.sin(position_inc)**2+(1-math.cos(position_inc))**2)*centre_x*.90
-bulb_radius = math.floor(distance_between_points/2)
+pixels = neopixel.NeoPixel(board.D18, com_var.no_of_lights, auto_write=False)
 
 for i in range(com_var.no_of_lights):
     com_var.light_values_now[i]= [0,0,0]
@@ -74,8 +56,7 @@ fps_count=com_func.current_milli_time()
 frames=0
     
 # All variables pre-set now let's loop...
-running = True
-while running:
+while True:
    loop_time=com_func.current_milli_time()
    com_var.timenow=loop_time
    frames += 1
@@ -114,39 +95,16 @@ while running:
 
    
    current_module.run_each_loop()
-
-#   testing simulator
-#   for item in com_var.light_values_now:
-#        try:
-#            pixels[item] = [com_var.light_values_now[item][0]*com_var.fade_factor, com_var.light_values_now[item][1]*com_var.fade_factor, com_var.light_values_now[item][2]*com_var.fade_factor]
-#        except Exception as e:
-#            pprint(com_var.light_values_now)
-#            print(e)
-#            sys.exit()
-#            
-#   pixels.show()
-   p=0
+ 
    for item in com_var.light_values_now:
-      a=p*position_inc
-      y_delta = math.sin(a)
-      x_delta = math.cos(a)*-1
-      x_pos = round(centre_x + x_delta*centre_x*.90)
-      y_pos = round(centre_y + y_delta*centre_y*.90)
-      colour = (com_var.light_values_now[item][0]*com_var.fade_factor, com_var.light_values_now[item][1]*com_var.fade_factor, com_var.light_values_now[item][2]*com_var.fade_factor)
-      pygame.draw.circle(screen, (colour), (x_pos, y_pos), bulb_radius, width=0)
-
-      y_delta = math.sin(a/2)*-1
-      x_delta = math.cos(a/2)
-      x_pos = round(centre_x + x_delta*centre_x*.70)
-      y_pos = round(centre_y + y_delta*centre_y*.70)
-      colour = (com_var.light_values_now[item][0]*com_var.fade_factor, com_var.light_values_now[item][1]*com_var.fade_factor, com_var.light_values_now[item][2]*com_var.fade_factor)
-      pygame.draw.circle(screen, (colour), (x_pos, y_pos), bulb_radius/2, width=0)
-
-      p=p+1
-   pygame.display.flip()
-   for event in pygame.event.get():
-      if event.type == pygame.QUIT:
-         running = False
+        try:
+            pixels[item] = [com_var.light_values_now[item][0]*com_var.fade_factor, com_var.light_values_now[item][1]*com_var.fade_factor, com_var.light_values_now[item][2]*com_var.fade_factor]
+        except Exception as e:
+            pprint(com_var.light_values_now)
+            print(e)
+            sys.exit()
+            
+   pixels.show()
 
    if com_var.first_run == "yes":
       com_var.first_run="no"
